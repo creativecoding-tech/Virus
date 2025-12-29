@@ -34,14 +34,6 @@ class Grid {
     }
   }
 
-  // Method untuk populate cell dengan phyllotaxis pada mousePressed
-  void populateCell(int index) {
-    if (index >= 0 && index < cells.size()) {
-      cells.get(index).populateWithPhyllotaxis();
-    }
-  }
-
-  // Populate semua cells (untuk penggunaan nanti)
   void populateAll() {
     for (Cell cell : cells) {
       cell.populateWithPhyllotaxis();
