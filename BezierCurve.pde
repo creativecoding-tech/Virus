@@ -68,7 +68,7 @@ class BezierCurve {
 
   // Method untuk update posisi control point dengan ease-in-out
   void update() {
-    float cycleDuration = 800; // Frame per cycle (mengembang + menyusut)
+    float cycleDuration = 65; // Frame per cycle (mengembang + menyusut)
 
     // Update timer
     oscillationTime += 1;

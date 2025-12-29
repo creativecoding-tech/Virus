@@ -10,15 +10,17 @@ class Grid {
     this.cellSize = cellSize;
     this.cells = new ArrayList<Cell>();
 
-    // Buat 2 cell berdampingan di tengah layar
-    int numCells = 1;
-    float totalWidth = numCells * cellSize;
-    float startX = (width - totalWidth) / 2;
-    float centerY = (height - cellSize) / 2;
+    // Hitung jumlah kolom dan baris yang muat di layar
+    this.cols = floor(width / cellSize);
+    this.rows = floor(height / cellSize);
 
-    for (int i = 0; i < numCells; i++) {
-      float x = startX + i * cellSize;
-      cells.add(new Cell(x, centerY, cellSize, i, 0));
+    // Buat grid yang memenuhi layar
+    for (int j = 0; j < rows; j++) {
+      for (int i = 0; i < cols; i++) {
+        float x = i * cellSize;
+        float y = j * cellSize;
+        cells.add(new Cell(x, y, cellSize, i, j));
+      }
     }
   }
 

@@ -10,7 +10,7 @@ void setup(){
   hint(ENABLE_STROKE_PURE);
   smooth();
 
-  // Create grid dengan 1 cell di tengah
+  // Create grid dengan cells yang memenuhi layar
   grid = new Grid(cellSize);
 
   // Populate semua cell dengan phyllotaxis langsung saat run

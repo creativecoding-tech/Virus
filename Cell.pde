@@ -31,7 +31,7 @@ class Cell {
 
     // Scale factor untuk memperkecil pola agar muat dalam cell
     float maxRadiusOriginal = scaleFactor * sqrt(numberCurves);
-    float scaleRatio = (140 / 2) / maxRadiusOriginal;
+    float scaleRatio = (50 / 2) / maxRadiusOriginal;
 
     // Max movement radius untuk control point
     float maxMoveRadius = (250 / 2) * 0.8;
