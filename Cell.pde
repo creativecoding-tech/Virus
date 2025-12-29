@@ -2,12 +2,11 @@
 // CLASS Cell
 // ============================================
 class Cell {
-  float x, y;      // Posisi cell
-  float size;      // Ukuran cell (99)
+  float x, y;
+  float size;
   int col, row;
   ArrayList<BezierCurve> curves;  // Kurva dalam cell
-  boolean populated; // Apakah cell sudah diisi pola phyllotaxis
-
+  boolean populated;
   Cell(float x, float y, float size, int col, int row) {
     this.x = x;
     this.y = y;
@@ -25,7 +24,7 @@ class Cell {
     float centerX = getCenterX();
     float centerY = getCenterY();
 
-    // Phyllotaxis parameters (sama seperti main)
+    
     float goldenAngle = 137.5;
     float scaleFactor = 8;
     int numberCurves = 150;
