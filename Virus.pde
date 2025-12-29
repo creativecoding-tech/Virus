@@ -30,8 +30,8 @@ void draw(){
 }
 
 void mousePressed() {
-  // Populate cell dengan phyllotaxis saat pertama klik
-  grid.populateCell(0);
+  // Populate semua cell dengan phyllotaxis saat pertama klik
+  grid.populateAll();
   // Toggle animation
   isRunning = !isRunning;
 }

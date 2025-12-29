@@ -32,10 +32,10 @@ class Cell {
 
     // Scale factor untuk memperkecil pola agar muat dalam cell
     float maxRadiusOriginal = scaleFactor * sqrt(numberCurves);
-    float scaleRatio = (size / 2) / maxRadiusOriginal;
+    float scaleRatio = (140 / 2) / maxRadiusOriginal;
 
     // Max movement radius untuk control point
-    float maxMoveRadius = (size / 2) * 0.8;
+    float maxMoveRadius = (250 / 2) * 0.8;
 
     for (int i = 0; i < numberCurves; i++) {
       float angle = radians(i * goldenAngle);

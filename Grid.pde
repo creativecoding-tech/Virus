@@ -10,10 +10,16 @@ class Grid {
     this.cellSize = cellSize;
     this.cells = new ArrayList<Cell>();
 
-    // Untuk sekarang: 1 cell di tengah layar
-    float centerX = (width - cellSize) / 2;
+    // Buat 2 cell berdampingan di tengah layar
+    int numCells = 1;
+    float totalWidth = numCells * cellSize;
+    float startX = (width - totalWidth) / 2;
     float centerY = (height - cellSize) / 2;
-    cells.add(new Cell(centerX, centerY, cellSize, 0, 0));
+
+    for (int i = 0; i < numCells; i++) {
+      float x = startX + i * cellSize;
+      cells.add(new Cell(x, centerY, cellSize, i, 0));
+    }
   }
 
   void update() {
