@@ -12,26 +12,33 @@ void setup(){
 
   // Create grid dengan 1 cell di tengah
   grid = new Grid(cellSize);
+
+  // Populate semua cell dengan phyllotaxis langsung saat run
+  grid.populateAll();
 }
 
 void draw(){
-  // Hanya jalan jika isRunning true
-  if (isRunning) {
-    noStroke();
-    fill(0, 60);
-    rect(0, 0, width, height);
+  // Fade effect (selalu aktif)
+  noStroke();
+  fill(0, 60);
+  rect(0, 0, width, height);
 
+  // Update cuma jika isRunning true
+  if (isRunning) {
     grid.update();
-    grid.display();
-  } else {
-    // Kalau belum running, tetap display grid (rectangle saja)
-    grid.display();
   }
+
+  // Display selalu jalan
+  grid.display();
 }
 
 void mousePressed() {
-  // Populate semua cell dengan phyllotaxis saat pertama klik
-  grid.populateAll();
-  // Toggle animation
-  isRunning = !isRunning;
+  // Kosong
+}
+
+void keyPressed() {
+  // Toggle animation saat tombol A atau a ditekan
+  if (key == 'a' || key == 'A') {
+    isRunning = !isRunning;
+  }
 }
