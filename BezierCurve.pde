@@ -16,6 +16,8 @@ class BezierCurve {
 
   // Batas gerak control point
   float maxX, maxY;
+  float centerX, centerY; // Center reference untuk control point movement
+  float maxMoveRadius; // Maximum radius for control point movement
 
   // Warna dan style
   color strokeColor;
@@ -46,6 +48,11 @@ class BezierCurve {
     // Set batas gerak ke tengah layar secara default
     this.maxX = width/2;
     this.maxY = height;
+
+    // Set center dan max radius untuk control point movement
+    this.centerX = cpX_start;
+    this.centerY = cpY_start;
+    this.maxMoveRadius = min(width, height) * 0.4; // Default untuk full screen
   }
 
   // Method untuk set batas gerak control point
@@ -54,10 +61,14 @@ class BezierCurve {
     this.maxY = my;
   }
 
+  // Method untuk set max movement radius (untuk scaling ke cell size)
+  void setMaxMoveRadius(float maxR) {
+    this.maxMoveRadius = maxR;
+  }
+
   // Method untuk update posisi control point dengan ease-in-out
   void update() {
-    float maxRadius = min(width, height) * 0.4;
-    float cycleDuration = 1000; // Frame per cycle (mengembang + menyusut)
+    float cycleDuration = 800; // Frame per cycle (mengembang + menyusut)
 
     // Update timer
     oscillationTime += 1;
@@ -74,12 +85,12 @@ class BezierCurve {
     float easedT = (sin(t - HALF_PI) + 1) / 2;
 
     // Calculate radius with easing
-    moveRadius = easedT * maxRadius;
+    moveRadius = easedT * maxMoveRadius;
 
-    // Update posisi dengan rotasi spiral
+    // Update posisi dengan rotasi spiral (menggunakan center reference)
     angle += 0.02;
-    cpX = width/2 + moveRadius * cos(angle);
-    cpY = height/2 + moveRadius * sin(angle);
+    cpX = centerX + moveRadius * cos(angle);
+    cpY = centerY + moveRadius * sin(angle);
   }
 
   // Method untuk menggambar kurva
