@@ -2,7 +2,11 @@
 // CLASS BezierCurve
 // ============================================
 class BezierCurve {
-  // Anchor points (tetap)
+  
+  float anchor1OffsetX, anchor1OffsetY;
+  float anchor2OffsetX, anchor2OffsetY;
+  
+    // Anchor points (tetap)
   float anchor1x, anchor1y;
   float anchor2x, anchor2y;
 
@@ -15,7 +19,7 @@ class BezierCurve {
   boolean expanding; // State: true=mengembang, false=menyusut
 
   // Batas gerak control point
-  float maxX, maxY;
+  float centerX, centerY;
 
   // Warna dan style
   color strokeColor;
@@ -25,10 +29,14 @@ class BezierCurve {
   BezierCurve(float a1x, float a1y, float a2x, float a2y,
               float cpX_start, float cpY_start,
               float sx, float sy, color c) {
-    this.anchor1x = a1x;
-    this.anchor1y = a1y;
-    this.anchor2x = a2x;
-    this.anchor2y = a2y;
+        this.centerX = cpX_start;
+        this.centerY = cpY_start;
+    this.anchor1OffsetX = a1x - cpX_start;
+    this.anchor1OffsetY = a1y - cpY_start;
+    this.anchor2OffsetX = a2x - cpX_start;
+    this.anchor2OffsetY = a2y - cpY_start;
+    
+    updateAnchors();
 
     this.cpX = cpX_start;
     this.cpY = cpY_start;
@@ -44,12 +52,24 @@ class BezierCurve {
     this.strokeColor = c;
 
   }
+  
+  void updateAnchors(){
+    anchor1x = centerX + anchor1OffsetX;
+    anchor1y = centerY + anchor1OffsetY;
+    anchor2x = centerX + anchor2OffsetX;
+    anchor2y = centerY + anchor2OffsetY;    
+  }
+  
+  void updateControlPoint(){
+   cpX = centerX + moveRadius * cos(angle);
+   cpY = centerY + moveRadius * sin(angle);
+  }
 
 
   // Method untuk update posisi control point dengan ease-in-out
   void update() {
     float maxRadius = min(width, height) * 0.4;
-    float cycleDuration = 1000; // Frame per cycle (mengembang + menyusut)
+    float cycleDuration = 120; // Frame per cycle (mengembang + menyusut)
 
     // Update timer
     oscillationTime += 1;
@@ -70,12 +90,14 @@ class BezierCurve {
 
     // Update posisi dengan rotasi spiral
     angle += 0.02;
-    cpX = width/2 + moveRadius * cos(angle);
-    cpY = height/2 + moveRadius * sin(angle);
+    updateControlPoint();
+    //cpX = centerX + moveRadius * cos(angle);
+    //cpY = centerY + moveRadius * sin(angle);
   }
 
   // Method untuk menggambar kurva
   void display() {
+    updateAnchors();
     stroke(strokeColor);
     strokeWeight(strokeWeightVal);
 
