@@ -86,8 +86,8 @@ Parameter penting yang dapat dimodifikasi:
 
 ## Lisensi
 
-Copyright © 2025.
+Proyek ini dilisensikan di bawah __Apache License 2.0__. Lihat file LICENSE untuk detail selengkapnya.
 
 ---
 
-_Dibuat untuk eksplorasi kreatif dan visualisasi pola Phyllotaxis dengan kurva Bézier yang dinamis._
+_Dibuat untuk eksplorasi visualisasi pola Phyllotaxis dengan kurva Bézier yang dinamis._
