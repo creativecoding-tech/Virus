@@ -43,16 +43,8 @@ class BezierCurve {
 
     this.strokeColor = c;
 
-    // Set batas gerak ke tengah layar secara default
-    this.maxX = width/2;
-    this.maxY = height;
   }
 
-  // Method untuk set batas gerak control point
-  void setMaxBounds(float mx, float my) {
-    this.maxX = mx;
-    this.maxY = my;
-  }
 
   // Method untuk update posisi control point dengan ease-in-out
   void update() {
